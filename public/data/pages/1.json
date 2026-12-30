@@ -2,6 +2,27 @@
   "page": 1,
   "papers": [
     {
+      "paperId": "2612.46741",
+      "title": "A Comparative Study of Recommendation Algorithms for E-commerce Under Data Sparsity",
+      "authors": "Phuong-Giang T. Vu, Hieu T. Nguyen, Phuong Le-Hong",
+      "publishedDate": "2026-12-01",
+      "tags": [
+        "Benchmark",
+        "Rec"
+      ]
+    },
+    {
+      "paperId": "2612.27420",
+      "title": "VLM-Guided Cross-Encoders for Scalable Search Relevance",
+      "authors": "Austin Jenkins, Han Wang, Sheng-Min Shih, Mukuntha Narayanan Sundararaman, Bonnie Liu, Manas Pathak, Pak-Ming Cheung, Xi Chen, Roberto Konow",
+      "publishedDate": "2026-12-01",
+      "tags": [
+        "RAG",
+        "MM",
+        "QA"
+      ]
+    },
+    {
       "paperId": "2609.31498",
       "title": "Retail Product Search: A Practical Approach at Target",
       "authors": "Darshan Sonagara, Qujiaheng Zhang, Ankit Singh, Alex Li",
@@ -87,28 +108,6 @@
         "Agent",
         "QA",
         "RAG"
-      ]
-    },
-    {
-      "paperId": "2605.21318",
-      "title": "TextReg: Mitigating Prompt Distributional Overfitting via Regularized Text-Space Optimization",
-      "authors": "Lucheng Fu, Ye Yu, Yiyang Wang, Yiqiao Jin, Haibo Jin, B. Aditya Prakash, Haohan Wang",
-      "publishedDate": "2026-05-01",
-      "tags": [
-        "Reasoning",
-        "QA",
-        "Pretraining"
-      ]
-    },
-    {
-      "paperId": "2604.27488",
-      "title": "Skills-Coach: A Self-Evolving Skill Optimizer via Training-Free GRPO",
-      "authors": "Yu Tian, Jiawei Chen, Lifan Zheng, Mingxiang Tao, Xinyi Zeng, Zhaoxia Yin, Hang Su, Xian Sun",
-      "publishedDate": "2026-04-01",
-      "tags": [
-        "Agent",
-        "Reasoning",
-        "Benchmark"
       ]
     }
   ]

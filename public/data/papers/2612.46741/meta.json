@@ -1,0 +1,18 @@
+{
+  "paperId": "2612.46741",
+  "title": "A Comparative Study of Recommendation Algorithms for E-commerce Under Data Sparsity",
+  "authors": "Phuong-Giang T. Vu, Hieu T. Nguyen, Phuong Le-Hong",
+  "publishedDate": "2026-12-01",
+  "tags": [
+    "Benchmark",
+    "Rec"
+  ],
+  "sourceUrl": "https://arxiv.org/abs/arXiv:2612.46741",
+  "pagePath": "/paper-summaries-site/papers/2612.46741",
+  "summaryPath": "/paper-summaries-site/data/papers/2612.46741/summary.json",
+  "assets": {
+    "figureAssetCount": 2,
+    "hasFigureAssets": true,
+    "hasStaticHtmlArtifact": true
+  }
+}

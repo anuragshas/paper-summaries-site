@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A Comparative Study of Recommendation Algorithms for E-commerce Under Data Sparsity</title>
+  <style>
+    body { font-family: ui-sans-serif, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 0; background:#f6f8fb; color:#111827; }
+    .wrap { max-width: 980px; margin: 28px auto; padding: 0 16px 32px; }
+    .card { background:#fff; border:1px solid #e5e7eb; border-radius:12px; padding:18px 20px; margin-bottom:14px; }
+    h1 { margin: 0 0 10px; font-size: 1.5rem; line-height:1.3; }
+    h2 { margin: 0 0 10px; font-size: 1rem; border-bottom:1px solid #e5e7eb; padding-bottom:6px; }
+    p { margin: 0 0 8px; line-height:1.5; }
+    ul { margin: 0; padding-left: 20px; }
+    li { margin: 6px 0; }
+    .meta { color:#4b5563; }
+    .grid { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:14px; }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+    .muted { color:#6b7280; font-size: 0.9rem; }
+    .raw { white-space: pre-wrap; word-break: break-word; background:#f9fafb; border:1px solid #e5e7eb; border-radius:10px; padding:12px; font-size:13px; }
+    a { color:#2563eb; text-decoration:none; }
+    a:hover { text-decoration:underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>A Comparative Study of Recommendation Algorithms for E-commerce Under Data Sparsity</h1>
+      <p class="meta"><strong>Authors:</strong> Phuong-Giang T. Vu, Hieu T. Nguyen, Phuong Le-Hong</p>
+      <p class="meta"><strong>Source:</strong> <a href="https://arxiv.org/abs/arXiv:2612.46741" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/arXiv:2612.46741</a></p>
+      <p class="muted">Generated summary artifact for 2612.46741</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Thesis</h2>
+        <p>Recommender system performance under data sparsity varies significantly across algorithm families and data conditions, with content-based and neural models excelling under high sparsity while sequential and graph models dominate on denser data, indicating that model selection must account for sparsity, user activity, item popularity, and recommendation objectives.</p>
+      </div>
+      <div class="card">
+        <h2>Core Problem</h2>
+        <p>Data sparsity degrades recommendation performance, limiting what models can learn about preferences and weakening generalization, particularly for users with short interaction histories and long-tail items.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Key Novelty</h2>
+      <p>A comprehensive controlled empirical benchmark of modern Top-K e-commerce recommendation algorithms under systematic data sparsity variation.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Key Contributions</h2>
+        <ul><li>Evaluated seven recommendation algorithms and two baselines across two diverse e-commerce datasets: Amazon Reviews&#39;23 and H&amp;M Personalized Fashion Recommendations.</li><li>Controlled sparsification varied the average number of interactions per user (AIU) while keeping users, items, and the test set completely fixed.</li><li>Analyzed performance across user activity groups, item popularity groups, and item-interaction distribution imbalance using the Gini coefficient.</li></ul>
+      </div>
+      <div class="card">
+        <h2>Results</h2>
+        <ul><li>Most algorithms improve as AIU increases, but gains vary substantially across model families.</li><li>NeuMF, MostPop, and VSM perform relatively well on very sparse data, whereas SASRec and LightGCN dominate on denser data (AIU &gt;= 9).</li><li>SASRec is a robust choice overall, remaining above average even under high sparsity.</li><li>Content-based and local similarity methods (VSM and ItemKNN) are more effective for long-tail items, whereas global models favor popular items.</li><li>Imbalance in the item-interaction distribution can inflate overall metrics due to performance gains on a small fraction of popular items while degrading long-tail performance.</li></ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Limitations</h2>
+      <ul><li>Covers only two e-commerce datasets and seven algorithms, limiting generalizability.</li><li>Paired t-tests rely on five repetitions, and sparsified datasets do not fully mimic true cold-start real-world scenarios.</li><li>Evaluation is strictly offline and focused on accuracy, ignoring computational cost, scalability, and latency.</li></ul>
+    </div>
+
+    <div class="card">
+      <h2>Raw JSON</h2>
+      <div class="raw">{
+  &quot;architectureFigure&quot;: {
+    &quot;boundingBox&quot;: {
+      &quot;ymin&quot;: 182,
+      &quot;xmin&quot;: 415,
+      &quot;ymax&quot;: 622,
+      &quot;xmax&quot;: 585
+    },
+    &quot;caption&quot;: &quot;Pipeline for data preprocessing, model training, and evaluation.&quot;,
+    &quot;figureNumber&quot;: 1,
+    &quot;pageIndex&quot;: 5
+  },
+  &quot;authors&quot;: &quot;Phuong-Giang T. Vu, Hieu T. Nguyen, Phuong Le-Hong&quot;,
+  &quot;breakthroughAssessment&quot;: {
+    &quot;justification&quot;: &quot;The paper provides a comprehensive, well-controlled empirical benchmarking study evaluating various recommender system families under varying levels of data sparsity in e-commerce settings. While it does not introduce a fundamentally new algorithmic paradigm, its empirical rigor, controlled sparsification methodology, and insights regarding user activity, item popularity, and interaction imbalance offer valuable guidance to the sub-field.&quot;,
+    &quot;score&quot;: 5
+  },
+  &quot;coreProblem&quot;: {
+    &quot;concreteExample&quot;: &quot;In an e-commerce platform with millions of products, a newly added item or a niche product receives very few user interactions (long-tail items), while a few popular items dominate. Similarly, new users have short interaction histories, making it difficult for models to capture their preferences accurately.&quot;,
+    &quot;statement&quot;: &quot;Data sparsity degrades recommendation performance, limiting what models can learn about preferences and weakening generalization, particularly for users with short interaction histories and long-tail items.&quot;,
+    &quot;whyItMatters&quot;: [
+      &quot;It limits the generalization and accuracy of recommendation algorithms in real-world platforms.&quot;,
+      &quot;Earlier comparative studies primarily focused on classical rating-prediction methods rather than modern implicit-feedback Top-K ranking.&quot;,
+      &quot;Practitioners lack controlled empirical guidance on how different recommendation algorithm families degrade as interaction data becomes sparse.&quot;
+    ]
+  },
+  &quot;evaluationHighlights&quot;: [
+    &quot;Evaluated seven recommendation algorithms and two baselines across two diverse e-commerce datasets: Amazon Reviews&#39;23 and H&amp;M Personalized Fashion Recommendations.&quot;,
+    &quot;Controlled sparsification varied the average number of interactions per user (AIU) while keeping users, items, and the test set completely fixed.&quot;,
+    &quot;Analyzed performance across user activity groups, item popularity groups, and item-interaction distribution imbalance using the Gini coefficient.&quot;
+  ],
+  &quot;experiments&quot;: {
+    &quot;evaluationSetup&quot;: {
+      &quot;benchmarks&quot;: [
+        &quot;Amazon Reviews&#39;23&quot;,
+        &quot;H&amp;M Personalized Fashion Recommendations&quot;
+      ],
+      &quot;metrics&quot;: [
+        &quot;Recall@20&quot;,
+        &quot;Recall@50&quot;,
+        &quot;nDCG@20&quot;,
+        &quot;nDCG@50&quot;,
+        &quot;Borda Count&quot;
+      ],
+      &quot;setting&quot;: &quot;Implicit-feedback Top-K recommendation evaluated at varying AIU levels using a fixed test set via Protected Leave-One-Out (PLOO).&quot;
+    },
+    &quot;experimentFigures&quot;: [
+      {
+        &quot;boundingBox&quot;: {
+          &quot;ymin&quot;: 194,
+          &quot;xmin&quot;: 169,
+          &quot;ymax&quot;: 250,
+          &quot;xmax&quot;: 831
+        },
+        &quot;caption&quot;: &quot;nDCG@20 as a function of the sparsity level, measured by AIU.&quot;,
+        &quot;figureNumber&quot;: 3,
+        &quot;pageIndex&quot;: 14
+      }
+    ],
+    &quot;keyResultGroups&quot;: [
+      {
+        &quot;keyResults&quot;: [
+          {
+            &quot;baseline&quot;: &quot;0.0104&quot;,
+            &quot;benchmark&quot;: &quot;Amazon&quot;,
+            &quot;delta&quot;: &quot;+0.0145&quot;,
+            &quot;isPositive&quot;: true,
+            &quot;metric&quot;: &quot;nDCG@20 (AIU 24)&quot;,
+            &quot;thisPaper&quot;: &quot;0.0249&quot;
+          },
+          {
+            &quot;baseline&quot;: &quot;0.0381&quot;,
+            &quot;benchmark&quot;: &quot;Amazon&quot;,
+            &quot;delta&quot;: &quot;+0.0818&quot;,
+            &quot;isPositive&quot;: true,
+            &quot;metric&quot;: &quot;Recall@50 (AIU 2)&quot;,
+            &quot;thisPaper&quot;: &quot;0.1199&quot;
+          },
+          {
+            &quot;baseline&quot;: &quot;0.0058&quot;,
+            &quot;benchmark&quot;: &quot;H&amp;M&quot;,
+            &quot;delta&quot;: &quot;+0.0330&quot;,
+            &quot;isPositive&quot;: true,
+            &quot;metric&quot;: &quot;nDCG@20 (AIU 24)&quot;,
+            &quot;thisPaper&quot;: &quot;0.0388&quot;
+          },
+          {
+            &quot;baseline&quot;: &quot;0.0327&quot;,
+            &quot;benchmark&quot;: &quot;H&amp;M&quot;,
+            &quot;delta&quot;: &quot;+0.1350&quot;,
+            &quot;isPositive&quot;: true,
+            &quot;metric&quot;: &quot;Recall@50 (AIU 2)&quot;,
+            &quot;thisPaper&quot;: &quot;0.1677&quot;
+          }
+        ],
+        &quot;title&quot;: &quot;Recommendation Performance of SASRec against MostPop Baseline&quot;
+      }
+    ],
+    &quot;keyResults&quot;: [
+      {
+        &quot;baseline&quot;: &quot;0.0104&quot;,
+        &quot;benchmark&quot;: &quot;Amazon&quot;,
+        &quot;delta&quot;: &quot;+0.0145&quot;,
+        &quot;isPositive&quot;: true,
+        &quot;metric&quot;: &quot;nDCG@20&quot;,
+        &quot;thisPaper&quot;: &quot;0.0249&quot;
+      },
+      {
+        &quot;baseline&quot;: &quot;0.0381&quot;,
+        &quot;benchmark&quot;: &quot;Amazon&quot;,
+        &quot;delta&quot;: &quot;+0.0818&quot;,
+        &quot;isPositive&quot;: true,
+        &quot;metric&quot;: &quot;Recall@50&quot;,
+        &quot;thisPaper&quot;: &quot;0.1199&quot;
+      },
+      {
+        &quot;baseline&quot;: &quot;0.0058&quot;,
+        &quot;benchmark&quot;: &quot;H&amp;M&quot;,
+        &quot;delta&quot;: &quot;+0.0330&quot;,
+        &quot;isPositive&quot;: true,
+        &quot;metric&quot;: &quot;nDCG@20&quot;,
+        &quot;thisPaper&quot;: &quot;0.0388&quot;
+      },
+      {
+        &quot;baseline&quot;: &quot;0.0327&quot;,
+        &quot;benchmark&quot;: &quot;H&amp;M&quot;,
+        &quot;delta&quot;: &quot;+0.1350&quot;,
+        &quot;isPositive&quot;: true,
+        &quot;metric&quot;: &quot;Recall@50&quot;,
+        &quot;thisPaper&quot;: &quot;0.1677&quot;
+      }
+    ],
+    &quot;mainTakeaways&quot;: [
+      &quot;Most algorithms improve as AIU increases, but gains vary substantially across model families.&quot;,
+      &quot;NeuMF, MostPop, and VSM perform relatively well on very sparse data, whereas SASRec and LightGCN dominate on denser data (AIU &gt;= 9).&quot;,
+      &quot;SASRec is a robust choice overall, remaining above average even under high sparsity.&quot;,
+      &quot;Content-based and local similarity methods (VSM and ItemKNN) are more effective for long-tail items, whereas global models favor popular items.&quot;,
+      &quot;Imbalance in the item-interaction distribution can inflate overall metrics due to performance gains on a small fraction of popular items while degrading long-tail performance.&quot;
+    ]
+  },
+  &quot;institutions&quot;: &quot;Vietnam National University; College of Technology and Applied Sciences, Foreign Trade University&quot;,
+  &quot;keyNovelty&quot;: {
+    &quot;explanation&quot;: [
+      &quot;Applies controlled sparsification to implicit-feedback Top-K recommendation in e-commerce while keeping users, items, and test sets strictly fixed.&quot;,
+      &quot;Systematically evaluates modern recommendation algorithm families (including GNNs, sequential models, and neural collaborative filtering) across multiple sparsity levels, user activity groups, and item popularity groups.&quot;
+    ],
+    &quot;main&quot;: &quot;A comprehensive controlled empirical benchmark of modern Top-K e-commerce recommendation algorithms under systematic data sparsity variation.&quot;
+  },
+  &quot;prerequisiteKnowledge&quot;: {
+    &quot;keyTerms&quot;: [
+      {
+        &quot;definition&quot;: &quot;The average number of interactions per user in the training set, serving as the primary measure of sparsity.&quot;,
+        &quot;term&quot;: &quot;Average Interactions per User (AIU)&quot;
+      },
+      {
+        &quot;definition&quot;: &quot;A rank-aggregation method based on the relative positions of alternatives in a ranking, used to summarize performance across experimental conditions.&quot;,
+        &quot;term&quot;: &quot;Borda Count&quot;
+      },
+      {
+        &quot;definition&quot;: &quot;A coefficient measuring the inequality of the interaction distribution across items, ranging from 0 (even distribution) to 1 (concentrated on few items).&quot;,
+        &quot;term&quot;: &quot;Item Gini Coefficient&quot;
+      }
+    ],
+    &quot;prerequisites&quot;: [
+      &quot;Collaborative filtering and implicit-feedback Top-K recommendation&quot;,
+      &quot;Evaluation metrics such as Recall@K and nDCG@K&quot;,
+      &quot;E-commerce recommender system architectures (matrix factorization, GNNs, sequential models)&quot;
+    ]
+  },
+  &quot;subTopics&quot;: [
+    &quot;Recommender Systems&quot;,
+    &quot;Data Sparsity&quot;,
+    &quot;Benchmarking&quot;
+  ],
+  &quot;tags&quot;: [
+    {
+      &quot;name&quot;: &quot;Benchmark&quot;,
+      &quot;type&quot;: &quot;primary&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Rec&quot;,
+      &quot;type&quot;: &quot;topic&quot;
+    }
+  ],
+  &quot;technicalDetails&quot;: {
+    &quot;comparisonToPriorWork&quot;: [
+      &quot;Unlike earlier comparative studies that focused on classical rating-prediction methods, this work focuses on implicit-feedback Top-K ranking.&quot;,
+      &quot;Unlike studies relying on k-core filtering which alters the user and item sets simultaneously, this paper uses controlled sparsification with a fixed user and item space.&quot;
+    ],
+    &quot;limitations&quot;: [
+      &quot;Covers only two e-commerce datasets and seven algorithms, limiting generalizability.&quot;,
+      &quot;Paired t-tests rely on five repetitions, and sparsified datasets do not fully mimic true cold-start real-world scenarios.&quot;,
+      &quot;Evaluation is strictly offline and focused on accuracy, ignoring computational cost, scalability, and latency.&quot;
+    ],
+    &quot;modeling&quot;: [
+      {
+        &quot;label&quot;: &quot;Overall Sparsity (OS)&quot;,
+        &quot;list&quot;: [],
+        &quot;value&quot;: &quot;$OS = (1 - \\frac{|S|}{|U||I|}) \\times 100\\%$&quot;
+      },
+      {
+        &quot;label&quot;: &quot;AIU and AII&quot;,
+        &quot;list&quot;: [],
+        &quot;value&quot;: &quot;$AIU = \\frac{|S|}{|U|}$ and $AII = \\frac{|S|}{|I|}$&quot;
+      },
+      {
+        &quot;label&quot;: &quot;Item Gini Coefficient&quot;,
+        &quot;list&quot;: [],
+        &quot;value&quot;: &quot;$Gini(X) = \\frac{\\sum_{i=1}^{n} \\sum_{j=1}^{n} |x_i - x_j|}{2n \\sum_{i=1}^{n} x_i}$&quot;
+      }
+    ],
+    &quot;pipelineFlow&quot;: [
+      &quot;Deduplication of user-item interactions&quot;,
+      &quot;k-core filtering to create a dense base&quot;,
+      &quot;Construction of master training set A and fixed test set B via Protected Leave-One-Out (PLOO)&quot;,
+      &quot;Controlled sparsification via random and popularity-based removal, followed by training/validation splitting&quot;,
+      &quot;Model training, hyperparameter tuning, evaluation, and Borda count rank aggregation&quot;
+    ],
+    &quot;problemDefinition&quot;: [
+      {
+        &quot;label&quot;: &quot;Input&quot;,
+        &quot;value&quot;: &quot;User-item interaction logs with timestamps and item metadata (titles, descriptions, categories).&quot;
+      },
+      {
+        &quot;label&quot;: &quot;Output&quot;,
+        &quot;value&quot;: &quot;A ranked Top-K list of recommended items for each user under varying sparsity conditions.&quot;
+      }
+    ],
+    &quot;reproducibility&quot;: &quot;Code and pipeline scripts are publicly available at https://github.com/phuonggiant161/recsys-pipeline.&quot;,
+    &quot;systemModules&quot;: [
+      {
+        &quot;details&quot;: &quot;Vector Space Model implemented with Elliot using TF-IDF over item text features.&quot;,
+        &quot;name&quot;: &quot;VSM&quot;,
+        &quot;role&quot;: &quot;Content-based filtering baseline&quot;
+      },
+      {
+        &quot;details&quot;: &quot;Item-based nearest neighbors with k=40 and shrinkage 0.&quot;,
+        &quot;name&quot;: &quot;ItemKNN&quot;,
+        &quot;role&quot;: &quot;Neighborhood-based recommendation&quot;
+      },
+      {
+        &quot;details&quot;: &quot;Matrix factorization trained with Bayesian Personalized Ranking loss.&quot;,
+        &quot;name&quot;: &quot;BPR-MF&quot;,
+        &quot;role&quot;: &quot;Matrix factorization model&quot;
+      },
+      {
+        &quot;details&quot;: &quot;Combines matrix factorization and multi-layer perceptron embeddings.&quot;,
+        &quot;name&quot;: &quot;NeuMF&quot;,
+        &quot;role&quot;: &quot;Neural recommendation model&quot;
+      },
+      {
+        &quot;details&quot;: &quot;Simplifying and powering graph convolution networks for recommendation with 3 propagation layers.&quot;,
+        &quot;name&quot;: &quot;LightGCN&quot;,
+        &quot;role&quot;: &quot;Graph neural network model&quot;
+      },
+      {
+        &quot;details&quot;: &quot;Self-attentive sequential recommendation model using self-attention blocks.&quot;,
+        &quot;name&quot;: &quot;SASRec&quot;,
+        &quot;role&quot;: &quot;Sequential recommendation model&quot;
+      },
+      {
+        &quot;details&quot;: &quot;Hybrid model combining item content text features via truncated SVD and user IDs.&quot;,
+        &quot;name&quot;: &quot;Two-Tower&quot;,
+        &quot;role&quot;: &quot;Hybrid recommendation model&quot;
+      }
+    ]
+  },
+  &quot;thesis&quot;: &quot;Recommender system performance under data sparsity varies significantly across algorithm families and data conditions, with content-based and neural models excelling under high sparsity while sequential and graph models dominate on denser data, indicating that model selection must account for sparsity, user activity, item popularity, and recommendation objectives.&quot;,
+  &quot;title&quot;: &quot;A Comparative Study of Recommendation Algorithms for E-commerce Under Data Sparsity&quot;,
+  &quot;url&quot;: &quot;https://arxiv.org/abs/arXiv:2612.46741&quot;,
+  &quot;venue&quot;: &quot;arXiv preprint&quot;,
+  &quot;year&quot;: &quot;2026&quot;
+}</div>
+    </div>
+  </div>
+  <script id="paper-summary-data" type="application/json">{&quot;paperId&quot;:&quot;2612.46741&quot;,&quot;sourceUrl&quot;:&quot;https://arxiv.org/abs/arXiv:2612.46741&quot;,&quot;summary&quot;:{&quot;architectureFigure&quot;:{&quot;boundingBox&quot;:{&quot;ymin&quot;:182,&quot;xmin&quot;:415,&quot;ymax&quot;:622,&quot;xmax&quot;:585},&quot;caption&quot;:&quot;Pipeline for data preprocessing, model training, and evaluation.&quot;,&quot;figureNumber&quot;:1,&quot;pageIndex&quot;:5},&quot;authors&quot;:&quot;Phuong-Giang T. Vu, Hieu T. Nguyen, Phuong Le-Hong&quot;,&quot;breakthroughAssessment&quot;:{&quot;justification&quot;:&quot;The paper provides a comprehensive, well-controlled empirical benchmarking study evaluating various recommender system families under varying levels of data sparsity in e-commerce settings. While it does not introduce a fundamentally new algorithmic paradigm, its empirical rigor, controlled sparsification methodology, and insights regarding user activity, item popularity, and interaction imbalance offer valuable guidance to the sub-field.&quot;,&quot;score&quot;:5},&quot;coreProblem&quot;:{&quot;concreteExample&quot;:&quot;In an e-commerce platform with millions of products, a newly added item or a niche product receives very few user interactions (long-tail items), while a few popular items dominate. Similarly, new users have short interaction histories, making it difficult for models to capture their preferences accurately.&quot;,&quot;statement&quot;:&quot;Data sparsity degrades recommendation performance, limiting what models can learn about preferences and weakening generalization, particularly for users with short interaction histories and long-tail items.&quot;,&quot;whyItMatters&quot;:[&quot;It limits the generalization and accuracy of recommendation algorithms in real-world platforms.&quot;,&quot;Earlier comparative studies primarily focused on classical rating-prediction methods rather than modern implicit-feedback Top-K ranking.&quot;,&quot;Practitioners lack controlled empirical guidance on how different recommendation algorithm families degrade as interaction data becomes sparse.&quot;]},&quot;evaluationHighlights&quot;:[&quot;Evaluated seven recommendation algorithms and two baselines across two diverse e-commerce datasets: Amazon Reviews&#39;23 and H&amp;M Personalized Fashion Recommendations.&quot;,&quot;Controlled sparsification varied the average number of interactions per user (AIU) while keeping users, items, and the test set completely fixed.&quot;,&quot;Analyzed performance across user activity groups, item popularity groups, and item-interaction distribution imbalance using the Gini coefficient.&quot;],&quot;experiments&quot;:{&quot;evaluationSetup&quot;:{&quot;benchmarks&quot;:[&quot;Amazon Reviews&#39;23&quot;,&quot;H&amp;M Personalized Fashion Recommendations&quot;],&quot;metrics&quot;:[&quot;Recall@20&quot;,&quot;Recall@50&quot;,&quot;nDCG@20&quot;,&quot;nDCG@50&quot;,&quot;Borda Count&quot;],&quot;setting&quot;:&quot;Implicit-feedback Top-K recommendation evaluated at varying AIU levels using a fixed test set via Protected Leave-One-Out (PLOO).&quot;},&quot;experimentFigures&quot;:[{&quot;boundingBox&quot;:{&quot;ymin&quot;:194,&quot;xmin&quot;:169,&quot;ymax&quot;:250,&quot;xmax&quot;:831},&quot;caption&quot;:&quot;nDCG@20 as a function of the sparsity level, measured by AIU.&quot;,&quot;figureNumber&quot;:3,&quot;pageIndex&quot;:14}],&quot;keyResultGroups&quot;:[{&quot;keyResults&quot;:[{&quot;baseline&quot;:&quot;0.0104&quot;,&quot;benchmark&quot;:&quot;Amazon&quot;,&quot;delta&quot;:&quot;+0.0145&quot;,&quot;isPositive&quot;:true,&quot;metric&quot;:&quot;nDCG@20 (AIU 24)&quot;,&quot;thisPaper&quot;:&quot;0.0249&quot;},{&quot;baseline&quot;:&quot;0.0381&quot;,&quot;benchmark&quot;:&quot;Amazon&quot;,&quot;delta&quot;:&quot;+0.0818&quot;,&quot;isPositive&quot;:true,&quot;metric&quot;:&quot;Recall@50 (AIU 2)&quot;,&quot;thisPaper&quot;:&quot;0.1199&quot;},{&quot;baseline&quot;:&quot;0.0058&quot;,&quot;benchmark&quot;:&quot;H&amp;M&quot;,&quot;delta&quot;:&quot;+0.0330&quot;,&quot;isPositive&quot;:true,&quot;metric&quot;:&quot;nDCG@20 (AIU 24)&quot;,&quot;thisPaper&quot;:&quot;0.0388&quot;},{&quot;baseline&quot;:&quot;0.0327&quot;,&quot;benchmark&quot;:&quot;H&amp;M&quot;,&quot;delta&quot;:&quot;+0.1350&quot;,&quot;isPositive&quot;:true,&quot;metric&quot;:&quot;Recall@50 (AIU 2)&quot;,&quot;thisPaper&quot;:&quot;0.1677&quot;}],&quot;title&quot;:&quot;Recommendation Performance of SASRec against MostPop Baseline&quot;}],&quot;keyResults&quot;:[{&quot;baseline&quot;:&quot;0.0104&quot;,&quot;benchmark&quot;:&quot;Amazon&quot;,&quot;delta&quot;:&quot;+0.0145&quot;,&quot;isPositive&quot;:true,&quot;metric&quot;:&quot;nDCG@20&quot;,&quot;thisPaper&quot;:&quot;0.0249&quot;},{&quot;baseline&quot;:&quot;0.0381&quot;,&quot;benchmark&quot;:&quot;Amazon&quot;,&quot;delta&quot;:&quot;+0.0818&quot;,&quot;isPositive&quot;:true,&quot;metric&quot;:&quot;Recall@50&quot;,&quot;thisPaper&quot;:&quot;0.1199&quot;},{&quot;baseline&quot;:&quot;0.0058&quot;,&quot;benchmark&quot;:&quot;H&amp;M&quot;,&quot;delta&quot;:&quot;+0.0330&quot;,&quot;isPositive&quot;:true,&quot;metric&quot;:&quot;nDCG@20&quot;,&quot;thisPaper&quot;:&quot;0.0388&quot;},{&quot;baseline&quot;:&quot;0.0327&quot;,&quot;benchmark&quot;:&quot;H&amp;M&quot;,&quot;delta&quot;:&quot;+0.1350&quot;,&quot;isPositive&quot;:true,&quot;metric&quot;:&quot;Recall@50&quot;,&quot;thisPaper&quot;:&quot;0.1677&quot;}],&quot;mainTakeaways&quot;:[&quot;Most algorithms improve as AIU increases, but gains vary substantially across model families.&quot;,&quot;NeuMF, MostPop, and VSM perform relatively well on very sparse data, whereas SASRec and LightGCN dominate on denser data (AIU &gt;= 9).&quot;,&quot;SASRec is a robust choice overall, remaining above average even under high sparsity.&quot;,&quot;Content-based and local similarity methods (VSM and ItemKNN) are more effective for long-tail items, whereas global models favor popular items.&quot;,&quot;Imbalance in the item-interaction distribution can inflate overall metrics due to performance gains on a small fraction of popular items while degrading long-tail performance.&quot;]},&quot;institutions&quot;:&quot;Vietnam National University; College of Technology and Applied Sciences, Foreign Trade University&quot;,&quot;keyNovelty&quot;:{&quot;explanation&quot;:[&quot;Applies controlled sparsification to implicit-feedback Top-K recommendation in e-commerce while keeping users, items, and test sets strictly fixed.&quot;,&quot;Systematically evaluates modern recommendation algorithm families (including GNNs, sequential models, and neural collaborative filtering) across multiple sparsity levels, user activity groups, and item popularity groups.&quot;],&quot;main&quot;:&quot;A comprehensive controlled empirical benchmark of modern Top-K e-commerce recommendation algorithms under systematic data sparsity variation.&quot;},&quot;prerequisiteKnowledge&quot;:{&quot;keyTerms&quot;:[{&quot;definition&quot;:&quot;The average number of interactions per user in the training set, serving as the primary measure of sparsity.&quot;,&quot;term&quot;:&quot;Average Interactions per User (AIU)&quot;},{&quot;definition&quot;:&quot;A rank-aggregation method based on the relative positions of alternatives in a ranking, used to summarize performance across experimental conditions.&quot;,&quot;term&quot;:&quot;Borda Count&quot;},{&quot;definition&quot;:&quot;A coefficient measuring the inequality of the interaction distribution across items, ranging from 0 (even distribution) to 1 (concentrated on few items).&quot;,&quot;term&quot;:&quot;Item Gini Coefficient&quot;}],&quot;prerequisites&quot;:[&quot;Collaborative filtering and implicit-feedback Top-K recommendation&quot;,&quot;Evaluation metrics such as Recall@K and nDCG@K&quot;,&quot;E-commerce recommender system architectures (matrix factorization, GNNs, sequential models)&quot;]},&quot;subTopics&quot;:[&quot;Recommender Systems&quot;,&quot;Data Sparsity&quot;,&quot;Benchmarking&quot;],&quot;tags&quot;:[{&quot;name&quot;:&quot;Benchmark&quot;,&quot;type&quot;:&quot;primary&quot;},{&quot;name&quot;:&quot;Rec&quot;,&quot;type&quot;:&quot;topic&quot;}],&quot;technicalDetails&quot;:{&quot;comparisonToPriorWork&quot;:[&quot;Unlike earlier comparative studies that focused on classical rating-prediction methods, this work focuses on implicit-feedback Top-K ranking.&quot;,&quot;Unlike studies relying on k-core filtering which alters the user and item sets simultaneously, this paper uses controlled sparsification with a fixed user and item space.&quot;],&quot;limitations&quot;:[&quot;Covers only two e-commerce datasets and seven algorithms, limiting generalizability.&quot;,&quot;Paired t-tests rely on five repetitions, and sparsified datasets do not fully mimic true cold-start real-world scenarios.&quot;,&quot;Evaluation is strictly offline and focused on accuracy, ignoring computational cost, scalability, and latency.&quot;],&quot;modeling&quot;:[{&quot;label&quot;:&quot;Overall Sparsity (OS)&quot;,&quot;list&quot;:[],&quot;value&quot;:&quot;$OS = (1 - \\frac{|S|}{|U||I|}) \\times 100\\%$&quot;},{&quot;label&quot;:&quot;AIU and AII&quot;,&quot;list&quot;:[],&quot;value&quot;:&quot;$AIU = \\frac{|S|}{|U|}$ and $AII = \\frac{|S|}{|I|}$&quot;},{&quot;label&quot;:&quot;Item Gini Coefficient&quot;,&quot;list&quot;:[],&quot;value&quot;:&quot;$Gini(X) = \\frac{\\sum_{i=1}^{n} \\sum_{j=1}^{n} |x_i - x_j|}{2n \\sum_{i=1}^{n} x_i}$&quot;}],&quot;pipelineFlow&quot;:[&quot;Deduplication of user-item interactions&quot;,&quot;k-core filtering to create a dense base&quot;,&quot;Construction of master training set A and fixed test set B via Protected Leave-One-Out (PLOO)&quot;,&quot;Controlled sparsification via random and popularity-based removal, followed by training/validation splitting&quot;,&quot;Model training, hyperparameter tuning, evaluation, and Borda count rank aggregation&quot;],&quot;problemDefinition&quot;:[{&quot;label&quot;:&quot;Input&quot;,&quot;value&quot;:&quot;User-item interaction logs with timestamps and item metadata (titles, descriptions, categories).&quot;},{&quot;label&quot;:&quot;Output&quot;,&quot;value&quot;:&quot;A ranked Top-K list of recommended items for each user under varying sparsity conditions.&quot;}],&quot;reproducibility&quot;:&quot;Code and pipeline scripts are publicly available at https://github.com/phuonggiant161/recsys-pipeline.&quot;,&quot;systemModules&quot;:[{&quot;details&quot;:&quot;Vector Space Model implemented with Elliot using TF-IDF over item text features.&quot;,&quot;name&quot;:&quot;VSM&quot;,&quot;role&quot;:&quot;Content-based filtering baseline&quot;},{&quot;details&quot;:&quot;Item-based nearest neighbors with k=40 and shrinkage 0.&quot;,&quot;name&quot;:&quot;ItemKNN&quot;,&quot;role&quot;:&quot;Neighborhood-based recommendation&quot;},{&quot;details&quot;:&quot;Matrix factorization trained with Bayesian Personalized Ranking loss.&quot;,&quot;name&quot;:&quot;BPR-MF&quot;,&quot;role&quot;:&quot;Matrix factorization model&quot;},{&quot;details&quot;:&quot;Combines matrix factorization and multi-layer perceptron embeddings.&quot;,&quot;name&quot;:&quot;NeuMF&quot;,&quot;role&quot;:&quot;Neural recommendation model&quot;},{&quot;details&quot;:&quot;Simplifying and powering graph convolution networks for recommendation with 3 propagation layers.&quot;,&quot;name&quot;:&quot;LightGCN&quot;,&quot;role&quot;:&quot;Graph neural network model&quot;},{&quot;details&quot;:&quot;Self-attentive sequential recommendation model using self-attention blocks.&quot;,&quot;name&quot;:&quot;SASRec&quot;,&quot;role&quot;:&quot;Sequential recommendation model&quot;},{&quot;details&quot;:&quot;Hybrid model combining item content text features via truncated SVD and user IDs.&quot;,&quot;name&quot;:&quot;Two-Tower&quot;,&quot;role&quot;:&quot;Hybrid recommendation model&quot;}]},&quot;thesis&quot;:&quot;Recommender system performance under data sparsity varies significantly across algorithm families and data conditions, with content-based and neural models excelling under high sparsity while sequential and graph models dominate on denser data, indicating that model selection must account for sparsity, user activity, item popularity, and recommendation objectives.&quot;,&quot;title&quot;:&quot;A Comparative Study of Recommendation Algorithms for E-commerce Under Data Sparsity&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/arXiv:2612.46741&quot;,&quot;venue&quot;:&quot;arXiv preprint&quot;,&quot;year&quot;:&quot;2026&quot;}}</script>
+</body>
+</html>

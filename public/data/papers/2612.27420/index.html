@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VLM-Guided Cross-Encoders for Scalable Search Relevance</title>
+  <style>
+    body { font-family: ui-sans-serif, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 0; background:#f6f8fb; color:#111827; }
+    .wrap { max-width: 980px; margin: 28px auto; padding: 0 16px 32px; }
+    .card { background:#fff; border:1px solid #e5e7eb; border-radius:12px; padding:18px 20px; margin-bottom:14px; }
+    h1 { margin: 0 0 10px; font-size: 1.5rem; line-height:1.3; }
+    h2 { margin: 0 0 10px; font-size: 1rem; border-bottom:1px solid #e5e7eb; padding-bottom:6px; }
+    p { margin: 0 0 8px; line-height:1.5; }
+    ul { margin: 0; padding-left: 20px; }
+    li { margin: 6px 0; }
+    .meta { color:#4b5563; }
+    .grid { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:14px; }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+    .muted { color:#6b7280; font-size: 0.9rem; }
+    .raw { white-space: pre-wrap; word-break: break-word; background:#f9fafb; border:1px solid #e5e7eb; border-radius:10px; padding:12px; font-size:13px; }
+    a { color:#2563eb; text-decoration:none; }
+    a:hover { text-decoration:underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>VLM-Guided Cross-Encoders for Scalable Search Relevance</h1>
+      <p class="meta"><strong>Authors:</strong> Austin Jenkins, Han Wang, Sheng-Min Shih, Mukuntha Narayanan Sundararaman, Bonnie Liu, Manas Pathak, Pak-Ming Cheung, Xi Chen, Roberto Konow</p>
+      <p class="meta"><strong>Source:</strong> <a href="https://arxiv.org/abs/arXiv:2612.27420" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/arXiv:2612.27420</a></p>
+      <p class="muted">Generated summary artifact for 2612.27420</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Thesis</h2>
+        <p>Fine-tuning a Vision-Language Model as an offline multimodal relevance teacher and distilling its graded predictions into a cross-encoder student—combined with split tokenization, FP8 quantization, and CUDA-graph optimizations—substantially improves search relevance and user engagement at production scale under strict latency constraints.</p>
+      </div>
+      <div class="card">
+        <h2>Core Problem</h2>
+        <p>Prior production search relevance models rely on text-only LLMs that lack direct visual understanding (approximating images through metadata or synthetic captions) and employ lightweight bi-encoders that limit fine-grained token-level interactions between queries and Pin contents.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Key Novelty</h2>
+      <p>A VLM-guided cross-encoder search relevance framework combining pixel-grounded VLM teacher distillation with token-level cross-encoders and production serving optimizations.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Key Contributions</h2>
+        <ul><li>Evaluated via offline benchmarks (Accuracy, RMSE, QWK) on human-annotated and teacher-labeled datasets across overall, non-English, and complex query splits.</li><li>Conducted online short-term A/B tests using sDCG@K and b5-sDCG@K metrics on US General, US International, and US Complex queries.</li><li>Executed a two-month long-term user-level A/B study involving approximately 12.5 million users per arm, measuring search impressions, repins, closeups, and commercial intent metrics.</li></ul>
+      </div>
+      <div class="card">
+        <h2>Results</h2>
+        <ul><li>Fine-tuning a VLM (Qwen3-VL-4B) as an offline multimodal teacher provides critical pixel-grounded supervision that significantly outperforms text-only and caption-mediated teachers.</li><li>Combining a cross-encoder student architecture with VLM soft-label distillation captures fine-grained token-level interactions, yielding major relevance improvements especially for complex multi-attribute queries.</li><li>Serving optimizations including split offline/online tokenization, CUDA-graph sequence assembly, FP8 quantization, and joint depth-sequence tuning successfully bring cross-encoder latency within strict production limits.</li></ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Limitations</h2>
+      <ul><li>The VLM teacher can occasionally misinterpret content-type terms as strict visual constraints (e.g., expecting tattoos on skin rather than paper) or miss query modifiers while matching head nouns.</li><li>Running online cross-encoders even with aggressive quantization and token-caching adds latency overhead compared to pure bi-encoders, requiring careful fleet autoscaling and hardware provisioning.</li></ul>
+    </div>
+
+    <div class="card">
+      <h2>Raw JSON</h2>
+      <div class="raw">{
+  &quot;architectureFigure&quot;: {
+    &quot;boundingBox&quot;: {
+      &quot;ymin&quot;: 269,
+      &quot;xmin&quot;: 516,
+      &quot;ymax&quot;: 454,
+      &quot;xmax&quot;: 845
+    },
+    &quot;caption&quot;: &quot;Figure 3: Simplified architecture of the cross-encoder student relevance model. Query text and Pin text are jointly encoded by a multilingual cross-encoder, fused with the existing structured feature stack, and mapped to 5-level relevance scores. During training, the VLM teacher provides soft labels for distillation.&quot;,
+    &quot;figureNumber&quot;: 3,
+    &quot;pageIndex&quot;: 3
+  },
+  &quot;authors&quot;: &quot;Austin Jenkins, Han Wang, Sheng-Min Shih, Mukuntha Narayanan Sundararaman, Bonnie Liu, Manas Pathak, Pak-Ming Cheung, Xi Chen, Roberto Konow&quot;,
+  &quot;breakthroughAssessment&quot;: {
+    &quot;justification&quot;: &quot;The paper introduces a production-scale architecture for combining Vision-Language Models as offline relevance judges with cross-encoder student distillation, supported by serving optimizations such as pre-tokenization, FP8 quantization, and CUDA graphs. While it is an impressive industrial deployment on Pinterest search, the individual components (VLM-as-a-judge, cross-encoders, and knowledge distillation) build upon existing paradigms rather than establishing a new foundational paradigm.&quot;,
+    &quot;score&quot;: 6
+  },
+  &quot;coreProblem&quot;: {
+    &quot;concreteExample&quot;: &quot;When a user searches for \&quot;christmas group costumes friends\&quot;, prior text-only bi-encoders fail to capture fine-grained visual attribute matches and attribute bindings across the group members, resulting in partially relevant or non-Christmas costumes appearing at the top of the feed.&quot;,
+    &quot;statement&quot;: &quot;Prior production search relevance models rely on text-only LLMs that lack direct visual understanding (approximating images through metadata or synthetic captions) and employ lightweight bi-encoders that limit fine-grained token-level interactions between queries and Pin contents.&quot;,
+    &quot;whyItMatters&quot;: [
+      &quot;Visual content is core to visual discovery platforms like Pinterest, where user intent heavily depends on subtle visual attributes, compositional constraints, and color/shape details.&quot;,
+      &quot;As queries become longer and more conversational, standard bi-encoders and text-only teacher models fail to capture nuanced multi-attribute interactions.&quot;,
+      &quot;Industrial search engines require high-throughput and strict low-latency serving constraints, making the direct deployment of heavy cross-encoders or VLMs computationally prohibitive without specialized distillation and optimizations.&quot;
+    ]
+  },
+  &quot;evaluationHighlights&quot;: [
+    &quot;Evaluated via offline benchmarks (Accuracy, RMSE, QWK) on human-annotated and teacher-labeled datasets across overall, non-English, and complex query splits.&quot;,
+    &quot;Conducted online short-term A/B tests using sDCG@K and b5-sDCG@K metrics on US General, US International, and US Complex queries.&quot;,
+    &quot;Executed a two-month long-term user-level A/B study involving approximately 12.5 million users per arm, measuring search impressions, repins, closeups, and commercial intent metrics.&quot;
+  ],
+  &quot;experiments&quot;: {
+    &quot;evaluationSetup&quot;: {
+      &quot;benchmarks&quot;: [
+        &quot;Human-Annotated Evaluation Set (Overall, Non-English, Complex)&quot;,
+        &quot;Teacher-Labeled Search Log Set&quot;,
+        &quot;US General Query Set&quot;,
+        &quot;US Complex Query Set&quot;,
+        &quot;International Query Sets&quot;
+      ],
+      &quot;metrics&quot;: [
+        &quot;Accuracy&quot;,
+        &quot;Root Mean Squared Error (RMSE)&quot;,
+        &quot;Quadratic Weighted Kappa (QWK)&quot;,
+        &quot;sDCG@K&quot;,
+        &quot;b5-sDCG@K&quot;
+      ],
+      &quot;setting&quot;: &quot;Offline evaluation on held-out human-annotated and teacher-labeled sets; online short-term and two-month long-term randomized A/B tests on Pinterest search.&quot;
+    },
+    &quot;experimentFigures&quot;: [
+      {
+        &quot;boundingBox&quot;: {
+          &quot;ymin&quot;: 139,
+          &quot;xmin&quot;: 559,
+          &quot;ymax&quot;: 258,
+          &quot;xmax&quot;: 930
+        },
+        &quot;caption&quot;: &quot;Figure 5: Top-4 ranked results displayed as 2\\times2 mobile grids. (a) For \&quot;christmas group costumes friends\&quot;, the cross-encoder demotes Pins whose images only partially match the query. (b) For \&quot;almond nails short one color\&quot;, VLM teacher supervision further improves satisfaction of compound visual constraints, including short almond-shaped nails in a single color.&quot;,
+        &quot;figureNumber&quot;: 5,
+        &quot;pageIndex&quot;: 7
+      }
+    ],
+    &quot;keyResultGroups&quot;: [
+      {
+        &quot;keyResults&quot;: [
+          {
+            &quot;baseline&quot;: &quot;0.790&quot;,
+            &quot;benchmark&quot;: &quot;Teacher-Label Evaluation Suite&quot;,
+            &quot;delta&quot;: &quot;+0.003&quot;,
+            &quot;isPositive&quot;: true,
+            &quot;metric&quot;: &quot;Acc&quot;,
+            &quot;thisPaper&quot;: &quot;0.793&quot;
+          },
+          {
+            &quot;baseline&quot;: &quot;0.521&quot;,
+            &quot;benchmark&quot;: &quot;Teacher-Label Evaluation Suite&quot;,
+            &quot;delta&quot;: &quot;-0.034&quot;,
+            &quot;isPositive&quot;: true,
+            &quot;metric&quot;: &quot;RMSE&quot;,
+            &quot;thisPaper&quot;: &quot;0.487&quot;
+          },
+          {
+            &quot;baseline&quot;: &quot;1465.0&quot;,
+            &quot;benchmark&quot;: &quot;CUDA Graph Throughput&quot;,
+            &quot;delta&quot;: &quot;-1282.9&quot;,
+            &quot;isPositive&quot;: false,
+            &quot;metric&quot;: &quot;Throughput&quot;,
+            &quot;thisPaper&quot;: &quot;182.1&quot;
+          },
+          {
+            &quot;baseline&quot;: &quot;0.643&quot;,
+            &quot;benchmark&quot;: &quot;Human-Annotated Overall&quot;,
+            &quot;delta&quot;: &quot;+0.023&quot;,
+            &quot;isPositive&quot;: true,
+            &quot;metric&quot;: &quot;Acc&quot;,
+            &quot;thisPaper&quot;: &quot;0.666&quot;
+          },
+          {
+            &quot;baseline&quot;: &quot;0.551&quot;,
+            &quot;benchmark&quot;: &quot;Human-Annotated Overall&quot;,
+            &quot;delta&quot;: &quot;-0.053&quot;,
+            &quot;isPositive&quot;: true,
+            &quot;metric&quot;: &quot;RMSE&quot;,
+            &quot;thisPaper&quot;: &quot;0.498&quot;
+          },
+          {
+            &quot;baseline&quot;: &quot;0.797&quot;,
+            &quot;benchmark&quot;: &quot;Human-Annotated Overall&quot;,
+            &quot;delta&quot;: &quot;+0.032&quot;,
+            &quot;isPositive&quot;: true,
+            &quot;metric&quot;: &quot;QWK&quot;,
+            &quot;thisPaper&quot;: &quot;0.829&quot;
+          }
+        ],
+        &quot;title&quot;: &quot;Offline Performance Lifts and Ablations&quot;
+      }
+    ],
+    &quot;keyResults&quot;: [
+      {
+        &quot;baseline&quot;: &quot;0.790&quot;,
+        &quot;benchmark&quot;: &quot;Teacher-Label Evaluation Suite&quot;,
+        &quot;delta&quot;: &quot;+0.003&quot;,
+        &quot;isPositive&quot;: true,
+        &quot;metric&quot;: &quot;Acc&quot;,
+        &quot;thisPaper&quot;: &quot;0.793&quot;
+      },
+      {
+        &quot;baseline&quot;: &quot;0.521&quot;,
+        &quot;benchmark&quot;: &quot;Teacher-Label Evaluation Suite&quot;,
+        &quot;delta&quot;: &quot;-0.034&quot;,
+        &quot;isPositive&quot;: true,
+        &quot;metric&quot;: &quot;RMSE&quot;,
+        &quot;thisPaper&quot;: &quot;0.487&quot;
+      },
+      {
+        &quot;baseline&quot;: &quot;1465.0&quot;,
+        &quot;benchmark&quot;: &quot;CUDA Graph Throughput&quot;,
+        &quot;delta&quot;: &quot;-1282.9&quot;,
+        &quot;isPositive&quot;: false,
+        &quot;metric&quot;: &quot;Throughput&quot;,
+        &quot;thisPaper&quot;: &quot;182.1&quot;
+      },
+      {
+        &quot;baseline&quot;: &quot;0.643&quot;,
+        &quot;benchmark&quot;: &quot;Human-Annotated Overall&quot;,
+        &quot;delta&quot;: &quot;+0.023&quot;,
+        &quot;isPositive&quot;: true,
+        &quot;metric&quot;: &quot;Acc&quot;,
+        &quot;thisPaper&quot;: &quot;0.666&quot;
+      },
+      {
+        &quot;baseline&quot;: &quot;0.551&quot;,
+        &quot;benchmark&quot;: &quot;Human-Annotated Overall&quot;,
+        &quot;delta&quot;: &quot;-0.053&quot;,
+        &quot;isPositive&quot;: true,
+        &quot;metric&quot;: &quot;RMSE&quot;,
+        &quot;thisPaper&quot;: &quot;0.498&quot;
+      },
+      {
+        &quot;baseline&quot;: &quot;0.797&quot;,
+        &quot;benchmark&quot;: &quot;Human-Annotated Overall&quot;,
+        &quot;delta&quot;: &quot;+0.032&quot;,
+        &quot;isPositive&quot;: true,
+        &quot;metric&quot;: &quot;QWK&quot;,
+        &quot;thisPaper&quot;: &quot;0.829&quot;
+      }
+    ],
+    &quot;mainTakeaways&quot;: [
+      &quot;Fine-tuning a VLM (Qwen3-VL-4B) as an offline multimodal teacher provides critical pixel-grounded supervision that significantly outperforms text-only and caption-mediated teachers.&quot;,
+      &quot;Combining a cross-encoder student architecture with VLM soft-label distillation captures fine-grained token-level interactions, yielding major relevance improvements especially for complex multi-attribute queries.&quot;,
+      &quot;Serving optimizations including split offline/online tokenization, CUDA-graph sequence assembly, FP8 quantization, and joint depth-sequence tuning successfully bring cross-encoder latency within strict production limits.&quot;
+    ]
+  },
+  &quot;institutions&quot;: &quot;Pinterest, Inc.&quot;,
+  &quot;keyNovelty&quot;: {
+    &quot;explanation&quot;: [
+      &quot;We propose the first production-scale framework that uses a pixel-grounded Vision-Language Model as an offline graded relevance teacher to supervise a cross-encoder student via soft-label knowledge distillation.&quot;,
+      &quot;We introduce a split-tokenization and KV-cache serving architecture coupled with FP8 quantization and CUDA graphs to overcome the extreme latency bottlenecks of online cross-encoders.&quot;
+    ],
+    &quot;main&quot;: &quot;A VLM-guided cross-encoder search relevance framework combining pixel-grounded VLM teacher distillation with token-level cross-encoders and production serving optimizations.&quot;
+  },
+  &quot;prerequisiteKnowledge&quot;: {
+    &quot;keyTerms&quot;: [
+      {
+        &quot;definition&quot;: &quot;A neural ranking architecture that jointly encodes query and document text using full self-attention across all tokens, enabling deep token-level interaction modeling at higher computational cost.&quot;,
+        &quot;term&quot;: &quot;Cross-Encoder&quot;
+      },
+      {
+        &quot;definition&quot;: &quot;A model architecture that encodes queries and documents independently into separate vector representations, allowing fast precomputation and retrieval but limiting fine-grained interaction.&quot;,
+        &quot;term&quot;: &quot;Bi-Encoder&quot;
+      },
+      {
+        &quot;definition&quot;: &quot;A metric variant of nDCG that assumes an unlimited supply of highly relevant items in the ideal ranking, crediting each additional relevant result retrieved.&quot;,
+        &quot;term&quot;: &quot;sDCG&quot;
+      }
+    ],
+    &quot;prerequisites&quot;: [
+      &quot;Knowledge distillation principles (teacher-student soft-label training)&quot;,
+      &quot;Vision-Language Models (VLMs) and multi-modal grounding&quot;,
+      &quot;Information retrieval ranking stages (retrieval, ranking, blending)&quot;,
+      &quot;Model serving optimizations (FP8 quantization, CUDA graphs, caching)&quot;
+    ]
+  },
+  &quot;subTopics&quot;: [
+    &quot;Search Relevance&quot;,
+    &quot;Vision-Language Models&quot;,
+    &quot;Knowledge Distillation&quot;
+  ],
+  &quot;tags&quot;: [
+    {
+      &quot;name&quot;: &quot;RAG&quot;,
+      &quot;type&quot;: &quot;primary&quot;
+    },
+    {
+      &quot;name&quot;: &quot;MM&quot;,
+      &quot;type&quot;: &quot;topic&quot;
+    },
+    {
+      &quot;name&quot;: &quot;QA&quot;,
+      &quot;type&quot;: &quot;topic&quot;
+    }
+  ],
+  &quot;technicalDetails&quot;: {
+    &quot;comparisonToPriorWork&quot;: [
+      &quot;Unlike prior LLM-to-student distillation methods that use text-only teachers or synthetic captions (caption-mediated), our VLM teacher reads the Pin image directly from pixels.&quot;,
+      &quot;Unlike traditional bi-encoders that encode queries and Pins independently, our cross-encoder student models explicit token-level correspondences for better attribute binding.&quot;,
+      &quot;Unlike previous work where cross-encoders are restricted to small top-k rerankers or considered too expensive for full production ranking, our framework integrates a cross-encoder into the main ranking stack via dedicated serving optimizations.&quot;
+    ],
+    &quot;limitations&quot;: [
+      &quot;The VLM teacher can occasionally misinterpret content-type terms as strict visual constraints (e.g., expecting tattoos on skin rather than paper) or miss query modifiers while matching head nouns.&quot;,
+      &quot;Running online cross-encoders even with aggressive quantization and token-caching adds latency overhead compared to pure bi-encoders, requiring careful fleet autoscaling and hardware provisioning.&quot;
+    ],
+    &quot;modeling&quot;: [
+      {
+        &quot;label&quot;: &quot;Teacher Output Probability&quot;,
+        &quot;list&quot;: [
+          &quot;Categorical distribution over 5 relevance levels using softmax over next-token logits.&quot;,
+          &quot;$P(y = l \\mid x) = \\frac{\\exp(z_{t_l})}{\\sum_{l&#39;=1}^5 \\exp(z_{t_{l&#39;}})}, l \\in \\{1, \\dots, 5\\}$&quot;
+        ],
+        &quot;value&quot;: &quot;$P(y = l \\mid x) = \\frac{\\exp(z_{t_l})}{\\sum_{l&#39;=1}^5 \\exp(z_{t_{l&#39;}})}$&quot;
+      },
+      {
+        &quot;label&quot;: &quot;Cross-Encoder Packed Sequence&quot;,
+        &quot;list&quot;: [
+          &quot;Inputs packed as segment pairs separated by double separator tokens.&quot;,
+          &quot;$s = [\\text{CLS}] q [\\text{SEP}] [\\text{SEP}] t_p [\\text{SEP}]$&quot;,
+          &quot;Pin text combines synthetic caption and metadata: $t_p = \\text{caption} \\oplus \\text{title} \\oplus \\text{description} \\oplus \\text{board\\_titles} \\oplus \\text{engaged\\_queries}$&quot;
+        ],
+        &quot;value&quot;: &quot;$s = [\\text{CLS}] q [\\text{SEP}] [\\text{SEP}] t_p [\\text{SEP}]$&quot;
+      }
+    ],
+    &quot;pipelineFlow&quot;: [
+      &quot;Offline VLM teacher fine-tuning and batch inference over millions of query-Pin pairs to generate 5-level graded relevance soft labels.&quot;,
+      &quot;Offline daily pre-tokenization of Pin text fields stored in a KV store alongside Pin features.&quot;,
+      &quot;Online query understanding, real-time query tokenization (cached for repeated queries), and candidate retrieval (2,000-3,000 candidate Pins).&quot;,
+      &quot;Online ranking stage using an FP8-quantized 6-layer mMiniLM cross-encoder student that combines online query tokens with offline Pin tokens and structured features.&quot;,
+      &quot;Downstream blending and reranking stages combining predicted relevance scores with engagement signals to produce final ranked search results.&quot;
+    ],
+    &quot;problemDefinition&quot;: [
+      {
+        &quot;label&quot;: &quot;Relevance Prediction Task&quot;,
+        &quot;value&quot;: &quot;Given query $q$ and candidate Pin $p$, predict probability distribution $P(y \\mid q, p)$ over a five-level rating scale ranging from Highly Relevant (L5) to Highly Irrelevant (L1).&quot;
+      }
+    ],
+    &quot;reproducibility&quot;: &quot;The paper provides architectural details, hyperparameter settings for LoRA fine-tuning (rank 16, \\alpha = 64, dropout 0.05), training data scales (~0.8 million pairs for teacher, 6 million pairs/day for student), sequence length configurations (50-token budget), and quantization methods (FP8). Source code repository is not explicitly linked.&quot;,
+    &quot;systemModules&quot;: [
+      {
+        &quot;details&quot;: &quot;Fine-tuned Qwen3-VL-4B-Instruct model using LoRA that consumes Pin images and structured text metadata to output 5-level graded relevance soft labels.&quot;,
+        &quot;name&quot;: &quot;VLM Teacher Module&quot;,
+        &quot;role&quot;: &quot;Offline Supervision and Oracle Labeling&quot;
+      },
+      {
+        &quot;details&quot;: &quot;Multilingual MiniLM (6-layer, 50-token) transformer taking packed query and Pin text sequences to compute token-level cross-attention.&quot;,
+        &quot;name&quot;: &quot;Cross-Encoder Student Module&quot;,
+        &quot;role&quot;: &quot;Online Ranking Relevance Scoring&quot;
+      },
+      {
+        &quot;details&quot;: &quot;DCNv2 and MLP network processing normalized sparse, dense, categorical, and PinCLIP visual embedding features fused with cross-encoder representations.&quot;,
+        &quot;name&quot;: &quot;Structured Feature Stack&quot;,
+        &quot;role&quot;: &quot;Behavioral and Metadata Integration&quot;
+      }
+    ]
+  },
+  &quot;thesis&quot;: &quot;Fine-tuning a Vision-Language Model as an offline multimodal relevance teacher and distilling its graded predictions into a cross-encoder student—combined with split tokenization, FP8 quantization, and CUDA-graph optimizations—substantially improves search relevance and user engagement at production scale under strict latency constraints.&quot;,
+  &quot;title&quot;: &quot;VLM-Guided Cross-Encoders for Scalable Search Relevance&quot;,
+  &quot;url&quot;: &quot;https://arxiv.org/abs/arXiv:2612.27420&quot;,
+  &quot;venue&quot;: &quot;KDD &#39;27&quot;,
+  &quot;year&quot;: &quot;2027&quot;
+}</div>
+    </div>
+  </div>
+  <script id="paper-summary-data" type="application/json">{&quot;paperId&quot;:&quot;2612.27420&quot;,&quot;sourceUrl&quot;:&quot;https://arxiv.org/abs/arXiv:2612.27420&quot;,&quot;summary&quot;:{&quot;architectureFigure&quot;:{&quot;boundingBox&quot;:{&quot;ymin&quot;:269,&quot;xmin&quot;:516,&quot;ymax&quot;:454,&quot;xmax&quot;:845},&quot;caption&quot;:&quot;Figure 3: Simplified architecture of the cross-encoder student relevance model. Query text and Pin text are jointly encoded by a multilingual cross-encoder, fused with the existing structured feature stack, and mapped to 5-level relevance scores. During training, the VLM teacher provides soft labels for distillation.&quot;,&quot;figureNumber&quot;:3,&quot;pageIndex&quot;:3},&quot;authors&quot;:&quot;Austin Jenkins, Han Wang, Sheng-Min Shih, Mukuntha Narayanan Sundararaman, Bonnie Liu, Manas Pathak, Pak-Ming Cheung, Xi Chen, Roberto Konow&quot;,&quot;breakthroughAssessment&quot;:{&quot;justification&quot;:&quot;The paper introduces a production-scale architecture for combining Vision-Language Models as offline relevance judges with cross-encoder student distillation, supported by serving optimizations such as pre-tokenization, FP8 quantization, and CUDA graphs. While it is an impressive industrial deployment on Pinterest search, the individual components (VLM-as-a-judge, cross-encoders, and knowledge distillation) build upon existing paradigms rather than establishing a new foundational paradigm.&quot;,&quot;score&quot;:6},&quot;coreProblem&quot;:{&quot;concreteExample&quot;:&quot;When a user searches for \&quot;christmas group costumes friends\&quot;, prior text-only bi-encoders fail to capture fine-grained visual attribute matches and attribute bindings across the group members, resulting in partially relevant or non-Christmas costumes appearing at the top of the feed.&quot;,&quot;statement&quot;:&quot;Prior production search relevance models rely on text-only LLMs that lack direct visual understanding (approximating images through metadata or synthetic captions) and employ lightweight bi-encoders that limit fine-grained token-level interactions between queries and Pin contents.&quot;,&quot;whyItMatters&quot;:[&quot;Visual content is core to visual discovery platforms like Pinterest, where user intent heavily depends on subtle visual attributes, compositional constraints, and color/shape details.&quot;,&quot;As queries become longer and more conversational, standard bi-encoders and text-only teacher models fail to capture nuanced multi-attribute interactions.&quot;,&quot;Industrial search engines require high-throughput and strict low-latency serving constraints, making the direct deployment of heavy cross-encoders or VLMs computationally prohibitive without specialized distillation and optimizations.&quot;]},&quot;evaluationHighlights&quot;:[&quot;Evaluated via offline benchmarks (Accuracy, RMSE, QWK) on human-annotated and teacher-labeled datasets across overall, non-English, and complex query splits.&quot;,&quot;Conducted online short-term A/B tests using sDCG@K and b5-sDCG@K metrics on US General, US International, and US Complex queries.&quot;,&quot;Executed a two-month long-term user-level A/B study involving approximately 12.5 million users per arm, measuring search impressions, repins, closeups, and commercial intent metrics.&quot;],&quot;experiments&quot;:{&quot;evaluationSetup&quot;:{&quot;benchmarks&quot;:[&quot;Human-Annotated Evaluation Set (Overall, Non-English, Complex)&quot;,&quot;Teacher-Labeled Search Log Set&quot;,&quot;US General Query Set&quot;,&quot;US Complex Query Set&quot;,&quot;International Query Sets&quot;],&quot;metrics&quot;:[&quot;Accuracy&quot;,&quot;Root Mean Squared Error (RMSE)&quot;,&quot;Quadratic Weighted Kappa (QWK)&quot;,&quot;sDCG@K&quot;,&quot;b5-sDCG@K&quot;],&quot;setting&quot;:&quot;Offline evaluation on held-out human-annotated and teacher-labeled sets; online short-term and two-month long-term randomized A/B tests on Pinterest search.&quot;},&quot;experimentFigures&quot;:[{&quot;boundingBox&quot;:{&quot;ymin&quot;:139,&quot;xmin&quot;:559,&quot;ymax&quot;:258,&quot;xmax&quot;:930},&quot;caption&quot;:&quot;Figure 5: Top-4 ranked results displayed as 2\\times2 mobile grids. (a) For \&quot;christmas group costumes friends\&quot;, the cross-encoder demotes Pins whose images only partially match the query. (b) For \&quot;almond nails short one color\&quot;, VLM teacher supervision further improves satisfaction of compound visual constraints, including short almond-shaped nails in a single color.&quot;,&quot;figureNumber&quot;:5,&quot;pageIndex&quot;:7}],&quot;keyResultGroups&quot;:[{&quot;keyResults&quot;:[{&quot;baseline&quot;:&quot;0.790&quot;,&quot;benchmark&quot;:&quot;Teacher-Label Evaluation Suite&quot;,&quot;delta&quot;:&quot;+0.003&quot;,&quot;isPositive&quot;:true,&quot;metric&quot;:&quot;Acc&quot;,&quot;thisPaper&quot;:&quot;0.793&quot;},{&quot;baseline&quot;:&quot;0.521&quot;,&quot;benchmark&quot;:&quot;Teacher-Label Evaluation Suite&quot;,&quot;delta&quot;:&quot;-0.034&quot;,&quot;isPositive&quot;:true,&quot;metric&quot;:&quot;RMSE&quot;,&quot;thisPaper&quot;:&quot;0.487&quot;},{&quot;baseline&quot;:&quot;1465.0&quot;,&quot;benchmark&quot;:&quot;CUDA Graph Throughput&quot;,&quot;delta&quot;:&quot;-1282.9&quot;,&quot;isPositive&quot;:false,&quot;metric&quot;:&quot;Throughput&quot;,&quot;thisPaper&quot;:&quot;182.1&quot;},{&quot;baseline&quot;:&quot;0.643&quot;,&quot;benchmark&quot;:&quot;Human-Annotated Overall&quot;,&quot;delta&quot;:&quot;+0.023&quot;,&quot;isPositive&quot;:true,&quot;metric&quot;:&quot;Acc&quot;,&quot;thisPaper&quot;:&quot;0.666&quot;},{&quot;baseline&quot;:&quot;0.551&quot;,&quot;benchmark&quot;:&quot;Human-Annotated Overall&quot;,&quot;delta&quot;:&quot;-0.053&quot;,&quot;isPositive&quot;:true,&quot;metric&quot;:&quot;RMSE&quot;,&quot;thisPaper&quot;:&quot;0.498&quot;},{&quot;baseline&quot;:&quot;0.797&quot;,&quot;benchmark&quot;:&quot;Human-Annotated Overall&quot;,&quot;delta&quot;:&quot;+0.032&quot;,&quot;isPositive&quot;:true,&quot;metric&quot;:&quot;QWK&quot;,&quot;thisPaper&quot;:&quot;0.829&quot;}],&quot;title&quot;:&quot;Offline Performance Lifts and Ablations&quot;}],&quot;keyResults&quot;:[{&quot;baseline&quot;:&quot;0.790&quot;,&quot;benchmark&quot;:&quot;Teacher-Label Evaluation Suite&quot;,&quot;delta&quot;:&quot;+0.003&quot;,&quot;isPositive&quot;:true,&quot;metric&quot;:&quot;Acc&quot;,&quot;thisPaper&quot;:&quot;0.793&quot;},{&quot;baseline&quot;:&quot;0.521&quot;,&quot;benchmark&quot;:&quot;Teacher-Label Evaluation Suite&quot;,&quot;delta&quot;:&quot;-0.034&quot;,&quot;isPositive&quot;:true,&quot;metric&quot;:&quot;RMSE&quot;,&quot;thisPaper&quot;:&quot;0.487&quot;},{&quot;baseline&quot;:&quot;1465.0&quot;,&quot;benchmark&quot;:&quot;CUDA Graph Throughput&quot;,&quot;delta&quot;:&quot;-1282.9&quot;,&quot;isPositive&quot;:false,&quot;metric&quot;:&quot;Throughput&quot;,&quot;thisPaper&quot;:&quot;182.1&quot;},{&quot;baseline&quot;:&quot;0.643&quot;,&quot;benchmark&quot;:&quot;Human-Annotated Overall&quot;,&quot;delta&quot;:&quot;+0.023&quot;,&quot;isPositive&quot;:true,&quot;metric&quot;:&quot;Acc&quot;,&quot;thisPaper&quot;:&quot;0.666&quot;},{&quot;baseline&quot;:&quot;0.551&quot;,&quot;benchmark&quot;:&quot;Human-Annotated Overall&quot;,&quot;delta&quot;:&quot;-0.053&quot;,&quot;isPositive&quot;:true,&quot;metric&quot;:&quot;RMSE&quot;,&quot;thisPaper&quot;:&quot;0.498&quot;},{&quot;baseline&quot;:&quot;0.797&quot;,&quot;benchmark&quot;:&quot;Human-Annotated Overall&quot;,&quot;delta&quot;:&quot;+0.032&quot;,&quot;isPositive&quot;:true,&quot;metric&quot;:&quot;QWK&quot;,&quot;thisPaper&quot;:&quot;0.829&quot;}],&quot;mainTakeaways&quot;:[&quot;Fine-tuning a VLM (Qwen3-VL-4B) as an offline multimodal teacher provides critical pixel-grounded supervision that significantly outperforms text-only and caption-mediated teachers.&quot;,&quot;Combining a cross-encoder student architecture with VLM soft-label distillation captures fine-grained token-level interactions, yielding major relevance improvements especially for complex multi-attribute queries.&quot;,&quot;Serving optimizations including split offline/online tokenization, CUDA-graph sequence assembly, FP8 quantization, and joint depth-sequence tuning successfully bring cross-encoder latency within strict production limits.&quot;]},&quot;institutions&quot;:&quot;Pinterest, Inc.&quot;,&quot;keyNovelty&quot;:{&quot;explanation&quot;:[&quot;We propose the first production-scale framework that uses a pixel-grounded Vision-Language Model as an offline graded relevance teacher to supervise a cross-encoder student via soft-label knowledge distillation.&quot;,&quot;We introduce a split-tokenization and KV-cache serving architecture coupled with FP8 quantization and CUDA graphs to overcome the extreme latency bottlenecks of online cross-encoders.&quot;],&quot;main&quot;:&quot;A VLM-guided cross-encoder search relevance framework combining pixel-grounded VLM teacher distillation with token-level cross-encoders and production serving optimizations.&quot;},&quot;prerequisiteKnowledge&quot;:{&quot;keyTerms&quot;:[{&quot;definition&quot;:&quot;A neural ranking architecture that jointly encodes query and document text using full self-attention across all tokens, enabling deep token-level interaction modeling at higher computational cost.&quot;,&quot;term&quot;:&quot;Cross-Encoder&quot;},{&quot;definition&quot;:&quot;A model architecture that encodes queries and documents independently into separate vector representations, allowing fast precomputation and retrieval but limiting fine-grained interaction.&quot;,&quot;term&quot;:&quot;Bi-Encoder&quot;},{&quot;definition&quot;:&quot;A metric variant of nDCG that assumes an unlimited supply of highly relevant items in the ideal ranking, crediting each additional relevant result retrieved.&quot;,&quot;term&quot;:&quot;sDCG&quot;}],&quot;prerequisites&quot;:[&quot;Knowledge distillation principles (teacher-student soft-label training)&quot;,&quot;Vision-Language Models (VLMs) and multi-modal grounding&quot;,&quot;Information retrieval ranking stages (retrieval, ranking, blending)&quot;,&quot;Model serving optimizations (FP8 quantization, CUDA graphs, caching)&quot;]},&quot;subTopics&quot;:[&quot;Search Relevance&quot;,&quot;Vision-Language Models&quot;,&quot;Knowledge Distillation&quot;],&quot;tags&quot;:[{&quot;name&quot;:&quot;RAG&quot;,&quot;type&quot;:&quot;primary&quot;},{&quot;name&quot;:&quot;MM&quot;,&quot;type&quot;:&quot;topic&quot;},{&quot;name&quot;:&quot;QA&quot;,&quot;type&quot;:&quot;topic&quot;}],&quot;technicalDetails&quot;:{&quot;comparisonToPriorWork&quot;:[&quot;Unlike prior LLM-to-student distillation methods that use text-only teachers or synthetic captions (caption-mediated), our VLM teacher reads the Pin image directly from pixels.&quot;,&quot;Unlike traditional bi-encoders that encode queries and Pins independently, our cross-encoder student models explicit token-level correspondences for better attribute binding.&quot;,&quot;Unlike previous work where cross-encoders are restricted to small top-k rerankers or considered too expensive for full production ranking, our framework integrates a cross-encoder into the main ranking stack via dedicated serving optimizations.&quot;],&quot;limitations&quot;:[&quot;The VLM teacher can occasionally misinterpret content-type terms as strict visual constraints (e.g., expecting tattoos on skin rather than paper) or miss query modifiers while matching head nouns.&quot;,&quot;Running online cross-encoders even with aggressive quantization and token-caching adds latency overhead compared to pure bi-encoders, requiring careful fleet autoscaling and hardware provisioning.&quot;],&quot;modeling&quot;:[{&quot;label&quot;:&quot;Teacher Output Probability&quot;,&quot;list&quot;:[&quot;Categorical distribution over 5 relevance levels using softmax over next-token logits.&quot;,&quot;$P(y = l \\mid x) = \\frac{\\exp(z_{t_l})}{\\sum_{l&#39;=1}^5 \\exp(z_{t_{l&#39;}})}, l \\in \\{1, \\dots, 5\\}$&quot;],&quot;value&quot;:&quot;$P(y = l \\mid x) = \\frac{\\exp(z_{t_l})}{\\sum_{l&#39;=1}^5 \\exp(z_{t_{l&#39;}})}$&quot;},{&quot;label&quot;:&quot;Cross-Encoder Packed Sequence&quot;,&quot;list&quot;:[&quot;Inputs packed as segment pairs separated by double separator tokens.&quot;,&quot;$s = [\\text{CLS}] q [\\text{SEP}] [\\text{SEP}] t_p [\\text{SEP}]$&quot;,&quot;Pin text combines synthetic caption and metadata: $t_p = \\text{caption} \\oplus \\text{title} \\oplus \\text{description} \\oplus \\text{board\\_titles} \\oplus \\text{engaged\\_queries}$&quot;],&quot;value&quot;:&quot;$s = [\\text{CLS}] q [\\text{SEP}] [\\text{SEP}] t_p [\\text{SEP}]$&quot;}],&quot;pipelineFlow&quot;:[&quot;Offline VLM teacher fine-tuning and batch inference over millions of query-Pin pairs to generate 5-level graded relevance soft labels.&quot;,&quot;Offline daily pre-tokenization of Pin text fields stored in a KV store alongside Pin features.&quot;,&quot;Online query understanding, real-time query tokenization (cached for repeated queries), and candidate retrieval (2,000-3,000 candidate Pins).&quot;,&quot;Online ranking stage using an FP8-quantized 6-layer mMiniLM cross-encoder student that combines online query tokens with offline Pin tokens and structured features.&quot;,&quot;Downstream blending and reranking stages combining predicted relevance scores with engagement signals to produce final ranked search results.&quot;],&quot;problemDefinition&quot;:[{&quot;label&quot;:&quot;Relevance Prediction Task&quot;,&quot;value&quot;:&quot;Given query $q$ and candidate Pin $p$, predict probability distribution $P(y \\mid q, p)$ over a five-level rating scale ranging from Highly Relevant (L5) to Highly Irrelevant (L1).&quot;}],&quot;reproducibility&quot;:&quot;The paper provides architectural details, hyperparameter settings for LoRA fine-tuning (rank 16, \\alpha = 64, dropout 0.05), training data scales (~0.8 million pairs for teacher, 6 million pairs/day for student), sequence length configurations (50-token budget), and quantization methods (FP8). Source code repository is not explicitly linked.&quot;,&quot;systemModules&quot;:[{&quot;details&quot;:&quot;Fine-tuned Qwen3-VL-4B-Instruct model using LoRA that consumes Pin images and structured text metadata to output 5-level graded relevance soft labels.&quot;,&quot;name&quot;:&quot;VLM Teacher Module&quot;,&quot;role&quot;:&quot;Offline Supervision and Oracle Labeling&quot;},{&quot;details&quot;:&quot;Multilingual MiniLM (6-layer, 50-token) transformer taking packed query and Pin text sequences to compute token-level cross-attention.&quot;,&quot;name&quot;:&quot;Cross-Encoder Student Module&quot;,&quot;role&quot;:&quot;Online Ranking Relevance Scoring&quot;},{&quot;details&quot;:&quot;DCNv2 and MLP network processing normalized sparse, dense, categorical, and PinCLIP visual embedding features fused with cross-encoder representations.&quot;,&quot;name&quot;:&quot;Structured Feature Stack&quot;,&quot;role&quot;:&quot;Behavioral and Metadata Integration&quot;}]},&quot;thesis&quot;:&quot;Fine-tuning a Vision-Language Model as an offline multimodal relevance teacher and distilling its graded predictions into a cross-encoder student—combined with split tokenization, FP8 quantization, and CUDA-graph optimizations—substantially improves search relevance and user engagement at production scale under strict latency constraints.&quot;,&quot;title&quot;:&quot;VLM-Guided Cross-Encoders for Scalable Search Relevance&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/arXiv:2612.27420&quot;,&quot;venue&quot;:&quot;KDD &#39;27&quot;,&quot;year&quot;:&quot;2027&quot;}}</script>
+</body>
+</html>

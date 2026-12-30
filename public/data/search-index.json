@@ -1,6 +1,23 @@
 {
   "papers": [
     {
+      "paperId": "2612.46741",
+      "title": "A Comparative Study of Recommendation Algorithms for E-commerce Under Data Sparsity",
+      "tags": [
+        "Benchmark",
+        "Rec"
+      ]
+    },
+    {
+      "paperId": "2612.27420",
+      "title": "VLM-Guided Cross-Encoders for Scalable Search Relevance",
+      "tags": [
+        "RAG",
+        "MM",
+        "QA"
+      ]
+    },
+    {
       "paperId": "2609.31498",
       "title": "Retail Product Search: A Practical Approach at Target",
       "tags": [

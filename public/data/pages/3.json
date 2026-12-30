@@ -2,6 +2,28 @@
   "page": 3,
   "papers": [
     {
+      "paperId": "2604.07420",
+      "title": "Dual-Rerank: Fusing Sequential Dependencies and Utility for Generative Reranking",
+      "authors": "Chao Zhang, Shuai Lin, Chenglei Dai, Ye Qian, Mingyang Fan, Yi Zhang, Yi Wang, Jingwei Zhuo",
+      "publishedDate": "2026-04-01",
+      "tags": [
+        "RAG",
+        "RL",
+        "Rec"
+      ]
+    },
+    {
+      "paperId": "2603.28052",
+      "title": "Meta-Harness: End-to-End Optimization of Model Harnesses",
+      "authors": "Yoonho Lee, Roshen Nair, Qizheng Zhang, Kangwook Lee, Omar Khattab, Chelsea Finn",
+      "publishedDate": "2026-03-01",
+      "tags": [
+        "Agent",
+        "RAG",
+        "Reasoning"
+      ]
+    },
+    {
       "paperId": "2603.26100",
       "title": "Rethinking Recommendation Paradigms: From Pipelines to Agentic Recommender Systems",
       "authors": "Jinxin Hu, Hao Deng, Lingyu Mu, Hao Zhang, Shizhun Wang, Yu Zhang, Xiaoyi Zeng",
@@ -87,28 +109,6 @@
         "Pretraining",
         "QA",
         "Reasoning"
-      ]
-    },
-    {
-      "paperId": "2603.10775",
-      "title": "Large Language Models as Annotators for Machine Translation Quality Estimation",
-      "authors": "Sidi Wang, Sophie Arnoult, Amir Kamran",
-      "publishedDate": "2026-03-01",
-      "tags": [
-        "QA",
-        "Reasoning",
-        "Benchmark"
-      ]
-    },
-    {
-      "paperId": "2603.09938",
-      "title": "Model Merging in the Era of Large Language Models: Methods, Applications, and Future Directions",
-      "authors": "Mingyang Song & Mao Zheng",
-      "publishedDate": "2026-03-01",
-      "tags": [
-        "Pretraining",
-        "QA",
-        "Benchmark"
       ]
     }
   ]

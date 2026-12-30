@@ -1,0 +1,19 @@
+{
+  "paperId": "2612.27420",
+  "title": "VLM-Guided Cross-Encoders for Scalable Search Relevance",
+  "authors": "Austin Jenkins, Han Wang, Sheng-Min Shih, Mukuntha Narayanan Sundararaman, Bonnie Liu, Manas Pathak, Pak-Ming Cheung, Xi Chen, Roberto Konow",
+  "publishedDate": "2026-12-01",
+  "tags": [
+    "RAG",
+    "MM",
+    "QA"
+  ],
+  "sourceUrl": "https://arxiv.org/abs/arXiv:2612.27420",
+  "pagePath": "/paper-summaries-site/papers/2612.27420",
+  "summaryPath": "/paper-summaries-site/data/papers/2612.27420/summary.json",
+  "assets": {
+    "figureAssetCount": 2,
+    "hasFigureAssets": true,
+    "hasStaticHtmlArtifact": true
+  }
+}
